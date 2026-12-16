@@ -1,0 +1,7 @@
+﻿"use client";
+import { useMutation,useQuery,useQueryClient } from "@tanstack/react-query";
+import { createTechnician,getOrganizationEmployees,getTechnician,getTechnicians,updateTechnician,updateTechnicianAvailability } from "@/lib/api/technicians.api";
+export function useTechnicians(params:{page?:number;size?:number;availability?:"AVAILABLE"|"BUSY"|"ON_LEAVE"|"OFFLINE";skill?:string}={}){return useQuery({queryKey:["technicians",params],queryFn:()=>getTechnicians(params),staleTime:30_000});}
+export function useTechnician(id:number){return useQuery({queryKey:["technician",id],queryFn:()=>getTechnician(id),enabled:id>0});}
+export function useEmployees(){return useQuery({queryKey:["organization-employees"],queryFn:getOrganizationEmployees,staleTime:0});}
+export function useTechnicianMutations(id?:number){const client=useQueryClient();const refresh=async()=>{await client.invalidateQueries({queryKey:["technicians"]});if(id)await client.invalidateQueries({queryKey:["technician",id]});await client.invalidateQueries({queryKey:["work-orders"]});};return {create:useMutation({mutationFn:createTechnician,onSuccess:refresh}),update:useMutation({mutationFn:(request:Parameters<typeof updateTechnician>[1])=>updateTechnician(id!,request),onSuccess:refresh}),availability:useMutation({mutationFn:(value:Parameters<typeof updateTechnicianAvailability>[1])=>updateTechnicianAvailability(id!,value),onSuccess:refresh})};}

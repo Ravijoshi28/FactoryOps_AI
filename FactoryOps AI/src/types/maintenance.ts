@@ -1,0 +1,1 @@
+﻿export type MaintenanceRecord = { id: number; machineId: number; incidentId: number | null; description: string; maintenanceType: string; performedByUserId: number | null; performedByName: string | null; performedAt: string; remarks: string | null };

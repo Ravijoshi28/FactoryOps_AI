@@ -1,0 +1,6 @@
+Air Compressor Service Manual
+
+Alarm C-217 indicates high discharge temperature. Stop the compressor and allow it to cool.
+Clean the intake filter every 250 operating hours and replace it if the element is damaged.
+Inspect the drive belt for cracks and tension. Disconnect power before adjusting belt tension.
+Maximum discharge temperature is 110 degrees Celsius.

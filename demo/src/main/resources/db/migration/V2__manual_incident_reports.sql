@@ -1,0 +1,8 @@
+ALTER TABLE incidents
+    ADD COLUMN IF NOT EXISTS reported_by_user_id BIGINT REFERENCES users(id) ON DELETE SET NULL,
+    ADD COLUMN IF NOT EXISTS manual_report BOOLEAN NOT NULL DEFAULT FALSE,
+    ADD COLUMN IF NOT EXISTS symptoms VARCHAR(2000),
+    ADD COLUMN IF NOT EXISTS observed_temperature NUMERIC(16,4),
+    ADD COLUMN IF NOT EXISTS observed_vibration NUMERIC(16,4),
+    ADD COLUMN IF NOT EXISTS observed_operating_hours NUMERIC(16,4),
+    ADD COLUMN IF NOT EXISTS observed_noise_level NUMERIC(16,4);

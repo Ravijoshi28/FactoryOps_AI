@@ -1,0 +1,6 @@
+Pump 100 Service Manual
+
+Warning E-104: isolate the electrical supply before opening the pump housing.
+Inspect the mechanical seal every 500 operating hours. Replace it if leakage is visible.
+Lubricate drive bearings with grease type GX-2 every 1000 operating hours.
+Do not operate the pump with the inlet valve closed. Maximum inlet pressure is 8 bar.

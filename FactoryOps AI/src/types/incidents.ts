@@ -1,0 +1,4 @@
+﻿export type IncidentStatus = "OPEN" | "INVESTIGATING" | "DIAGNOSED" | "AWAITING_APPROVAL" | "IN_PROGRESS" | "RESOLVED" | "CLOSED";
+export type IncidentSeverity = "LOW" | "MEDIUM" | "HIGH" | "CRITICAL";
+export type DiagnosisProcessingStatus = "PENDING" | "PROCESSING" | "COMPLETED" | "FAILED" | "REQUIRES_REVIEW";
+export type IncidentResponse = { id: number; machineId: number; machineName: string; machineCode: string; title: string; description: string; symptoms: string | null; reportedByName: string | null; manualReport: boolean; observedTemperature: number | null; observedVibration: number | null; observedOperatingHours: number | null; observedNoiseLevel: number | null; severity: IncidentSeverity; status: IncidentStatus; diagnosisStatus: DiagnosisProcessingStatus; detectedAt: string; resolvedAt: string | null; createdAt: string; updatedAt: string };
